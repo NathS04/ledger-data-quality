@@ -14,6 +14,12 @@
 
 ---
 
+## Run and inspect the controls
+
+In a Python 3.11+ virtual environment, install `requirements.txt` and run `python -m src.run_pipeline` from the repository root. Inspect the [reconciliation output](outputs/reconciliation.csv) and [findings summary](outputs/EXECUTIVE_FINDINGS.md) for the synthetic fixture.
+
+The [upstream invoice desk handoff](#upstream-invoice-review-desk) adds one approved synthetic record. The [recorded result](https://github.com/NathS04/invoice-po-exception-desk/blob/main/portfolio-ledger/verification.json) shows **10,150 → 10,151 → 10,151** transactions before import, after import and after replay.
+
 ## 20-second project view
 
 | Dimension | Details |
