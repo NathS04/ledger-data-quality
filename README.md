@@ -98,6 +98,22 @@ python -m src.run_pipeline --no-regen
 
 ---
 
+## Upstream invoice review desk
+
+The [Invoice & PO Exception Desk](https://github.com/NathS04/invoice-po-exception-desk) matches invoices to POs, records reviewer decisions and exports approved rows for this pipeline. Follow its [two-repository quickstart](https://github.com/NathS04/invoice-po-exception-desk#quickstart--invoice-desk-to-ledger) for the synthetic handoff. Use a disposable clone of this ledger.
+
+The desk adapter writes a `data/raw/transactions_desk_*.csv` input with the ledger columns below. The vendor ID must exist in `vendors.csv`, and the selected GL account must exist in `control_totals.csv`. The adapter writes a day-first date and GBP amount.
+
+```csv
+transaction_id,vendor_id,invoice_number,txn_date,amount,currency,gl_account,description
+```
+
+Use `python -m src.run_pipeline --no-regen` after staging. The ledger rebuilds SQLite from the raw inputs and records the staged filename as `__source_file`. The adapter reuses the same staged file and transaction ID for a same-content replay. A `desk_provenance_*.csv` sidecar links that ID to the desk batch, invoice record and PO. Its name sits outside the pipeline's `transactions_*` input pattern.
+
+Read `outputs/reconciliation.csv` for the GL-account tie-out. The independent control total stays fixed when the synthetic payment is added, so the resulting variance is part of the demonstration.
+
+---
+
 ## Findings and Outputs
 
 - [`outputs/EXECUTIVE_FINDINGS.md`](outputs/EXECUTIVE_FINDINGS.md) — concise audit findings, risk interpretation, and recommended follow-up actions.
